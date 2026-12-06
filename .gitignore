@@ -1,0 +1,9 @@
+# ESP-IDF build output
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+# Firmware images are built, not committed (see firmware/README); flash backups never belong here
+*.bin
+!firmware/releases/*.bin
