@@ -6,7 +6,7 @@
  *   - Spinel runs over the chip's native USB-Serial-JTAG port (the only USB
  *     port on the XIAO), selected in sdkconfig.defaults.
  *   - The XIAO's RF switch is powered and set to the on-board PCB antenna
- *     before the radio starts (see xiao_select_builtin_antenna()).
+ *     before the radio starts (see xiao_select_antenna(); Kconfig XIAO_ANTENNA).
  *   - The debug console, external-coexistence and IEEE 802.15.4 debug
  *     commands are left out: nothing but spinel may be written to the port.
  *
@@ -35,8 +35,11 @@
 #define XIAO_RF_SWITCH_ENABLE_GPIO GPIO_NUM_3
 #define XIAO_RF_ANTENNA_SELECT_GPIO GPIO_NUM_14
 
-static void xiao_select_builtin_antenna(void)
+static void xiao_select_antenna(void)
 {
+#if CONFIG_XIAO_ANTENNA_UNTOUCHED
+    return;
+#else
     const gpio_config_t io = {
         .pin_bit_mask = (1ULL << XIAO_RF_SWITCH_ENABLE_GPIO) | (1ULL << XIAO_RF_ANTENNA_SELECT_GPIO),
         .mode = GPIO_MODE_OUTPUT,
@@ -46,12 +49,17 @@ static void xiao_select_builtin_antenna(void)
     };
     ESP_ERROR_CHECK(gpio_config(&io));
     ESP_ERROR_CHECK(gpio_set_level(XIAO_RF_SWITCH_ENABLE_GPIO, 0));
+#if CONFIG_XIAO_ANTENNA_EXTERNAL
+    ESP_ERROR_CHECK(gpio_set_level(XIAO_RF_ANTENNA_SELECT_GPIO, 1));
+#else
     ESP_ERROR_CHECK(gpio_set_level(XIAO_RF_ANTENNA_SELECT_GPIO, 0));
+#endif
+#endif
 }
 
 void app_main(void)
 {
-    xiao_select_builtin_antenna();
+    xiao_select_antenna();
 
     // Used eventfds: the OpenThread task queue and the radio driver.
     esp_vfs_eventfd_config_t eventfd_config = {

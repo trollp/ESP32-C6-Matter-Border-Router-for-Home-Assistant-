@@ -1,0 +1,19 @@
+menu "XIAO ESP32C6 RCP"
+
+    choice XIAO_ANTENNA
+        prompt "Antenna"
+        default XIAO_ANTENNA_BUILTIN
+        help
+            The XIAO ESP32C6 has an RF switch between its PCB antenna and a
+            U.FL connector. GPIO3 low powers the switch; GPIO14 selects the
+            antenna (low = PCB, high = U.FL).
+
+        config XIAO_ANTENNA_BUILTIN
+            bool "On-board PCB antenna"
+        config XIAO_ANTENNA_EXTERNAL
+            bool "External antenna on the U.FL connector"
+        config XIAO_ANTENNA_UNTOUCHED
+            bool "Leave GPIO3/GPIO14 untouched (diagnostics only)"
+    endchoice
+
+endmenu
