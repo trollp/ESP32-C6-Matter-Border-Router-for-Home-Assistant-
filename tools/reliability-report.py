@@ -6,7 +6,7 @@ over the last N days, plus the current state of the OTBR and Matter Server
 add-ons and the preferred Thread dataset.
 
 Usage:
-    tools/reliability-report.py TOKEN_FILE [DAYS] [--url ws://192.168.1.50:8123/api/websocket]
+    tools/reliability-report.py TOKEN_FILE [DAYS] [--url ws://<your-ha-host>:8123/api/websocket]
 
 TOKEN_FILE holds a Home Assistant long-lived access token. It is read, never
 printed or stored. Needs the 'websockets' package.
@@ -18,7 +18,7 @@ from datetime import datetime, timedelta, timezone
 
 import websockets
 
-URL = "ws://192.168.1.50:8123/api/websocket"
+URL = "ws://homeassistant.local:8123/api/websocket"
 
 
 class HA:

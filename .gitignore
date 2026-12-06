@@ -12,3 +12,7 @@ dependencies.lock
 # Secrets (never commit)
 *.env
 HAtoken*
+
+# Personal notes and reports for one installation (not for the public repo)
+private/
+__pycache__/
